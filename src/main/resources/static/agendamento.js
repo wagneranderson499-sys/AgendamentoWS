@@ -289,7 +289,6 @@ function selecionarDia(elemento, dataISO, textoExibicao) {
 
 async function carregarHorarios(dataISO) {
   const consulta = ++consultaHorarios;
-  if (!barbeiroId) return;
   const container = document.getElementById('containerHorarios');
   if (!container) return;
 
@@ -305,6 +304,20 @@ async function carregarHorarios(dataISO) {
     JSON.parse(localStorage.getItem('admin_horarios')) ||
     gerarHorariosPadrao();
 
+  if (!barbeiroId || !WS_CONFIG.url || !WS_CONFIG.key) {
+    container.replaceChildren();
+    const aviso = document.createElement('p');
+    aviso.className = 'col-span-full text-xs text-zinc-400';
+    aviso.textContent = 'Horários de referência — agendamento indisponível até conectar o banco.';
+    container.append(aviso);
+    for (const hora of horariosConfigurados) {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.disabled = true; btn.textContent = hora;
+      btn.className = 'hora-card border border-zinc-800 bg-zinc-950/80 text-zinc-500 py-2.5 rounded-lg text-xs font-bold';
+      container.append(btn);
+    }
+    return;
+  }
   let agendamentosDoDia = [];
   let bloqueiosDoDia = [];
 
@@ -325,6 +338,7 @@ async function carregarHorarios(dataISO) {
 
     bloqueiosDoDia = bloqueiosDb || [];
   } catch (err) {
+    if (consulta !== consultaHorarios) return;
     console.error('Erro ao carregar horários do Supabase:', err);
 
     container.innerHTML =
@@ -800,9 +814,11 @@ window.addEventListener('focus', () => {
 
 async function carregarBarbeiros(){
  const lista=document.getElementById('listaBarbeiros');
- const modelo=lista.querySelector('button').cloneNode(true); lista.replaceChildren();
+ const modelo=lista.querySelector('button').cloneNode(true);
+ if (!WS_CONFIG.url || !WS_CONFIG.key) { lista.firstElementChild.click(); return; }
  const {data,error}=await supabaseClient.from('barbeiros').select('id,nome,foto').eq('ativo',true).order('nome');
- if(error || !data?.length){lista.textContent='Nenhum profissional disponível ou banco ainda não configurado.';return;}
+ lista.replaceChildren();
+ if(error || !data?.length){lista.textContent='Nenhum profissional disponível ou falha na conexão.';return;}
  for(const b of data){const btn=modelo.cloneNode(true);btn.removeAttribute('onclick');btn.dataset.id=b.id;btn.dataset.nome=b.nome;btn.querySelector('img').src=b.foto||'avatar.svg';btn.querySelector('img').alt=b.nome;btn.querySelector('span').textContent=b.nome;btn.querySelectorAll('span')[1].textContent='Profissional';btn.onclick=()=>selecionarBarbeiro(btn,b.nome);lista.append(btn);}
  lista.firstElementChild.click();
 }
