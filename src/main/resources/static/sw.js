@@ -1,5 +1,5 @@
 // Service Worker - WS Barbearia PWA
-const CACHE_NAME = 'wsbarbearia-barbearia-v2';
+const CACHE_NAME = 'wsbarbearia-barbearia-v3';
 
 const STATIC_ASSETS = [
   './',
