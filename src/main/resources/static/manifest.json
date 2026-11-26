@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json.schemastore.org/web-manifest-combined.json",
+  "id": "/agendamento.html",
+  "name": "WS Barbearia",
+  "short_name": "WS",
+  "description": "Agendamento online de cortes e serviços - WS Barbearia",
+  "start_url": "agendamento.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a0c",
+  "theme_color": "#dc2626",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "categories": [
+    "lifestyle",
+    "business",
+    "beauty"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "barbeirohs.jpeg",
+      "sizes": "960x1280",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Agendamento de Serviços"
+    },
+    {
+      "src": "hs.jpeg",
+      "sizes": "1200x1600",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "WS Barbearia"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Novo Agendamento",
+      "short_name": "Agendar",
+      "description": "Faça um novo agendamento na barbearia",
+      "url": "agendamento.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Meus Agendamentos",
+      "short_name": "Meus Horários",
+      "description": "Veja seus horários marcados",
+      "url": "meus-agendamentos.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

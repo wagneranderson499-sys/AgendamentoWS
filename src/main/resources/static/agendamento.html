@@ -1,0 +1,875 @@
+
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="barbearia (1).png">
+  <title>Agendamento - WS Barbearia</title>
+
+  <!-- PWA & Mobile Configuration -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#737373">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="WS">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            title: ['"Cinzel"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0a0c; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #737373; }
+
+    .scrollbar-none::-webkit-scrollbar { display: none; }
+    .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .text-gradient-red {
+      background: linear-gradient(135deg, #d4d4d4 0%, #737373 50%, #525252 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .info-card {
+      transition: transform .25s ease, border-color .25s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(234, 179, 8, .45);
+    }
+
+    .admin-discreto {
+      color: #52525b;
+      background: transparent;
+      border: 1px solid transparent;
+      transition: color .2s ease, border-color .2s ease;
+    }
+
+    .admin-discreto:hover {
+      color: #a1a1aa;
+      border-color: #27272a;
+    }
+
+    .modal-fechado {
+      display: none !important;
+    }
+
+    /* Ajustes para telas pequenas */
+    @media (max-width: 639px) {
+      .diferencial-card {
+        padding: 12px !important;
+        min-width: 0;
+      }
+
+      .diferencial-card h3 {
+        font-size: 11px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+      }
+
+      .diferencial-card p {
+        font-size: 10px;
+        line-height: 1.5;
+      }
+
+      .contato-card {
+        padding: 12px !important;
+        gap: 8px !important;
+        align-items: flex-start;
+      }
+
+      .contato-card .contato-icone {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+        font-size: 15px;
+        border-radius: 10px;
+      }
+
+      .contato-card h3 {
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      .contato-card p {
+        font-size: 11px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+
+      .contato-card .contato-link {
+        font-size: 10px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-zinc-950 text-zinc-100 font-sans min-h-screen flex flex-col selection:bg-neutral-600 selection:text-white">
+
+  <!-- CABEÇALHO -->
+  <header class="sticky top-0 z-40 bg-black/95 backdrop-blur-md border-b border-zinc-800/80 px-4 md:px-8 py-3.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+
+      <a href="barbearia.html" class="flex items-center gap-3 group shrink-0">
+        <img src="barbearia (1).png" alt="WS Barbearia"
+          class="w-10 h-10 rounded-full object-cover border-2 border-zinc-500 shadow-lg shadow-neutral-950/50 group-hover:scale-105 transition duration-300">
+
+        <div class="flex flex-col">
+          <span class="font-title font-black text-lg md:text-xl tracking-wider text-white uppercase leading-none">
+            WS
+          </span>
+          <span class="font-title text-[10px] md:text-xs tracking-[0.2em] text-zinc-500 font-bold uppercase leading-tight">
+            BARBEARIA
+          </span>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-2" aria-label="Navegação do cliente">
+        <a href="cadastroLogin.html"
+          aria-label="Acesso administrativo"
+          title="Acesso administrativo"
+          class="admin-discreto w-7 h-7 flex items-center justify-center rounded-lg text-[11px]">
+          <i class="fa-solid fa-user-shield"></i>
+        </a>
+
+        <a href="meus-agendamentos.html"
+          class="inline-flex items-center gap-1.5 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-zinc-600 text-zinc-300 hover:text-white text-[10px] sm:text-xs font-semibold px-2 py-1.5 rounded-lg transition">
+          <i class="fa-regular fa-calendar-check text-neutral-500"></i>
+          <span>Meus horários</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-zinc-900 via-zinc-950 to-black px-4 md:px-8 py-8 md:py-14">
+
+    <div class="max-w-5xl mx-auto">
+
+      <!-- APRESENTAÇÃO -->
+      <section class="mb-12">
+
+        <div class="text-center mb-8">
+          <span class="inline-flex items-center gap-2 border border-zinc-500/30 text-zinc-500 text-xs uppercase tracking-[3px] px-4 py-2 rounded-full bg-zinc-500/5 mb-5 font-semibold">
+            <i class="fa-solid fa-location-dot"></i>
+            Localização a confirmar
+          </span>
+
+          <h1 class="font-title text-3xl md:text-5xl font-black uppercase leading-tight">
+            Estilo, Tradição
+            <span class="text-gradient-red block">&amp; Respeito ao Seu Corte</span>
+          </h1>
+
+          <p class="text-zinc-400 mt-4 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
+            Mais do que um corte, uma experiência. Venha renovar seu estilo com atendimento dedicado,
+            acabamento cuidadoso e um ambiente preparado para você.
+          </p>
+
+          <a href="#formAgendamento"
+            class="inline-flex items-center justify-center gap-2 mt-6 bg-gradient-to-r from-neutral-600 to-neutral-700 hover:from-neutral-500 hover:to-neutral-600 text-white font-title font-black uppercase tracking-wider px-7 py-3.5 rounded-xl shadow-lg shadow-neutral-950/50 transition">
+            <i class="fa-regular fa-calendar-check"></i>
+            Agende seu horário
+          </a>
+        </div>
+
+        <!-- CARD DA BARBEARIA -->
+        <div class="max-w-4xl mx-auto bg-zinc-900/80 border border-zinc-800 rounded-2xl overflow-hidden mb-8">
+          <div class="grid grid-cols-1 sm:grid-cols-5 items-stretch">
+
+            <!-- Logo da barbearia, sem distorção -->
+            <div class="sm:col-span-2 h-44 sm:h-auto sm:min-h-[260px] bg-black overflow-hidden">
+              <img src="barbearia (1).png" alt="Logo WS Barbearia"
+                class="w-full h-full object-contain object-center">
+            </div>
+
+            <!-- Informações da barbearia -->
+            <div class="sm:col-span-3 p-4 sm:p-6 md:p-8 flex flex-col justify-center">
+              <span class="text-zinc-500 text-[10px] sm:text-xs font-bold uppercase tracking-[3px] mb-2">
+                <i class="fa-solid fa-award mr-1"></i>
+                Nossa barbearia
+              </span>
+
+              <h2 class="font-title text-xl sm:text-2xl md:text-3xl font-black text-white mb-3">
+                WS Barbearia
+              </h2>
+
+              <p class="text-zinc-400 text-xs sm:text-sm md:text-base leading-relaxed mb-4">
+                Especializada em degradês, barbas alinhadas e cortes masculinos. Atendimento dedicado, pontualidade e atenção
+                aos detalhes para valorizar seu estilo.
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="text-[10px] sm:text-xs text-zinc-300 bg-zinc-950 border border-zinc-800 rounded-full px-2.5 py-1.5">
+                  <i class="fa-solid fa-scissors text-neutral-500 mr-1"></i>
+                  Cortes masculinos
+                </span>
+
+                <span class="text-[10px] sm:text-xs text-zinc-300 bg-zinc-950 border border-zinc-800 rounded-full px-2.5 py-1.5">
+                  <i class="fa-solid fa-check text-zinc-500 mr-1"></i>
+                  Acabamento preciso
+                </span>
+
+                <span class="text-[10px] sm:text-xs text-zinc-300 bg-zinc-950 border border-zinc-800 rounded-full px-2.5 py-1.5">
+                  <i class="fa-regular fa-clock text-neutral-500 mr-1"></i>
+                  Atendimento pontual
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- DIFERENCIAIS -->
+        <div class="mb-8">
+          <div class="text-center mb-5">
+            <span class="text-zinc-500 text-xs uppercase tracking-[3px] font-bold">
+              <i class="fa-solid fa-star mr-1"></i>
+              Nossos diferenciais
+            </span>
+            <h2 class="font-title text-lg sm:text-xl md:text-2xl font-black uppercase mt-2">
+              Uma experiência completa
+            </h2>
+          </div>
+
+          <!-- Três cartões lado a lado também no celular -->
+          <div class="grid grid-cols-3 gap-2 sm:gap-4">
+
+            <article class="info-card diferencial-card min-w-0 bg-zinc-900/70 border border-zinc-800 rounded-xl sm:rounded-2xl p-3 sm:p-5">
+              <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl flex items-center justify-center bg-zinc-500/10 border border-zinc-500/20 text-zinc-500 text-base sm:text-xl mb-3">
+                <i class="fa-solid fa-beer-mug-empty"></i>
+              </div>
+              <h3 class="font-bold text-white mb-2">Bebidas &amp; Chopp Gelado</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                Aproveite um ambiente descontraído enquanto cuida do visual.
+              </p>
+            </article>
+
+            <article class="info-card diferencial-card min-w-0 bg-zinc-900/70 border border-zinc-800 rounded-xl sm:rounded-2xl p-3 sm:p-5">
+              <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl flex items-center justify-center bg-neutral-500/10 border border-neutral-500/20 text-neutral-500 text-base sm:text-xl mb-3">
+                <i class="fa-solid fa-music"></i>
+              </div>
+              <h3 class="font-bold text-white mb-2">Boa Música &amp; Ar-condicionado</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                Um espaço confortável, com música e clima agradável para seu atendimento.
+              </p>
+            </article>
+
+            <article class="info-card diferencial-card min-w-0 bg-zinc-900/70 border border-zinc-800 rounded-xl sm:rounded-2xl p-3 sm:p-5">
+              <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl flex items-center justify-center bg-zinc-500/10 border border-zinc-500/20 text-zinc-500 text-base sm:text-xl mb-3">
+                <i class="fa-solid fa-calendar-check"></i>
+              </div>
+              <h3 class="font-bold text-white mb-2">Atendimento Pontual</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                Escolha seu horário online e organize sua visita com mais praticidade.
+              </p>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- LOCALIZAÇÃO E CONTATO -->
+        <!-- Dois cartões lado a lado no celular -->
+        <div class="grid grid-cols-2 gap-2 sm:gap-4">
+
+          <a href="#" onclick="event.preventDefault(); alert('Contato ainda não configurado.')"
+            target="_blank" rel="noopener noreferrer"
+            class="info-card contato-card min-w-0 flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4 bg-zinc-900/70 border border-zinc-800 rounded-xl sm:rounded-2xl p-3 sm:p-5 group">
+
+            <div class="contato-icone w-12 h-12 shrink-0 rounded-xl flex items-center justify-center bg-neutral-500/10 text-neutral-500 text-xl">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <h3 class="font-bold text-white mb-1">Venha nos visitar</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                Endereço a confirmar.
+              </p>
+              <span class="contato-link inline-block text-xs text-zinc-500 font-bold mt-2 group-hover:text-zinc-400">
+                Ver localização <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </span>
+            </div>
+          </a>
+
+          <a href="#" onclick="event.preventDefault(); alert('Contato ainda não configurado.')"
+            target="_blank" rel="noopener noreferrer"
+            class="info-card contato-card min-w-0 flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4 bg-zinc-900/70 border border-zinc-800 rounded-xl sm:rounded-2xl p-3 sm:p-5 group">
+
+            <div class="contato-icone w-12 h-12 shrink-0 rounded-xl flex items-center justify-center bg-zinc-500/10 text-zinc-500 text-xl">
+              <i class="fa-brands fa-instagram"></i>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <h3 class="font-bold text-white mb-1">Siga a barbearia</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                Acompanhe nosso trabalho, cortes e novidades no Instagram.
+              </p>
+              <span class="contato-link inline-block text-xs text-zinc-500 font-bold mt-2 group-hover:text-zinc-400">
+                Instagram a confirmar <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </span>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- AGENDAMENTO -->
+      <section id="areaAgendamento" class="scroll-mt-28">
+
+        <div class="text-center mb-10">
+          <span class="border border-zinc-500/30 text-zinc-500 text-xs uppercase tracking-[4px] px-4 py-1.5 rounded-full bg-zinc-500/5 inline-block mb-4 font-semibold">
+            ✦ Atendimento Exclusivo
+          </span>
+
+          <h2 class="font-title text-3xl md:text-5xl font-black uppercase leading-tight">
+            AGENDE SEU <span class="text-gradient-red block">HORÁRIO</span>
+          </h2>
+
+          <p class="text-zinc-400 mt-3 text-sm md:text-base max-w-lg mx-auto">
+            Escolha o barbeiro, o serviço desejado e o horário de sua preferência.
+          </p>
+        </div>
+
+        <!-- FORMULÁRIO ORIGINAL PRESERVADO -->
+        <div class="bg-zinc-900/90 border border-zinc-800/90 backdrop-blur-xl rounded-2xl shadow-2xl shadow-black overflow-hidden relative">
+          <div class="border-l-4 border-neutral-600 p-4 sm:p-6 md:p-8">
+
+            <form id="formAgendamento" class="space-y-8">
+
+              <!-- 1. BARBEIRO -->
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3 flex items-center gap-2">
+                  <i class="fa-solid fa-user-scissors text-neutral-500"></i>
+                  1. Selecione o Barbeiro
+                </label>
+
+                <div class="flex gap-3 flex-wrap" id="listaBarbeiros">
+                  <button type="button" data-nome="Wellynson" onclick="selecionarBarbeiro(this, 'Wellynson')"
+                    class="barbeiro-btn flex items-center gap-3 border border-zinc-500 bg-zinc-800/90 rounded-xl px-4 py-3 transition hover:scale-[1.02] shadow-md">
+                    <img src="barbeirohs.jpeg" alt="Wellynson"
+                      class="w-12 h-12 object-cover rounded-full border-2 border-zinc-500 shadow-md">
+                    <div class="text-left">
+                      <span class="block font-bold uppercase text-sm text-white">Wellynson</span>
+                      <span class="text-xs text-zinc-500 font-medium">Profissional Principal</span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 2. SERVIÇOS -->
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3 flex items-center gap-2">
+                  <i class="fa-solid fa-scissors text-neutral-500"></i>
+                  2. Selecione o Corte / Serviço
+                </label>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 items-start" id="listaServicos">
+
+  <!-- DEGRADÊ -->
+  <button type="button" data-nome="Degradê" data-preco="20"
+    onclick="selecionarServico(this)"
+    class="servico-btn group relative w-full min-w-0 self-start border border-zinc-800 bg-zinc-950/60 hover:border-neutral-600 transition-all rounded-xl overflow-hidden text-left p-2 sm:p-3">
+    <div class="w-full h-28 sm:h-32 md:h-36 overflow-hidden rounded-lg mb-3">
+      <img src="degradê.jpg" alt="Degradê" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+    </div>
+    <span class="block font-bold uppercase text-xs sm:text-sm text-white">Degradê</span>
+    <span class="text-zinc-500 text-xs block mb-2 line-clamp-2">Corte moderno com acabamento preciso.</span>
+    <span class="text-zinc-500 font-bold text-sm sm:text-base">R$ 20,00</span>
+  </button>
+
+  <!-- NAVALHADO -->
+  <button type="button" data-nome="Navalhado" data-preco="25"
+    onclick="selecionarServico(this)"
+    class="servico-btn group relative w-full min-w-0 self-start border border-zinc-800 bg-zinc-950/60 hover:border-neutral-600 transition-all rounded-xl overflow-hidden text-left p-2 sm:p-3">
+    <div class="w-full h-28 sm:h-32 md:h-36 overflow-hidden rounded-lg mb-3">
+      <img src="coetenavalhado.jpg" alt="Navalhado" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+    </div>
+    <span class="block font-bold uppercase text-xs sm:text-sm text-white">Navalhado</span>
+    <span class="text-zinc-500 text-xs block mb-2 line-clamp-2">Acabamento refinado na navalha.</span>
+    <span class="text-zinc-500 font-bold text-sm sm:text-base">R$ 25,00</span>
+  </button>
+
+  <!-- BARBA -->
+  <button type="button" data-nome="Barba" data-preco="20"
+    onclick="selecionarServico(this)"
+    class="servico-btn group relative w-full min-w-0 self-start border border-zinc-800 bg-zinc-950/60 hover:border-neutral-600 transition-all rounded-xl overflow-hidden text-left p-2 sm:p-3">
+    <div class="w-full h-28 sm:h-32 md:h-36 overflow-hidden rounded-lg mb-3">
+      <img src="apenasBarba.jpeg" alt="Barba" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+    </div>
+    <span class="block font-bold uppercase text-xs sm:text-sm text-white">Barba</span>
+    <span class="text-zinc-500 text-xs block mb-2 line-clamp-2">Modelagem profissional e alinhada.</span>
+    <span class="text-zinc-500 font-bold text-sm sm:text-base">R$ 20,00</span>
+  </button>
+
+  <!-- AMERICANO -->
+  <button type="button" data-nome="Americano" data-preco="5"
+    onclick="selecionarServico(this)"
+    class="servico-btn group relative w-full min-w-0 self-start border border-zinc-800 bg-zinc-950/60 hover:border-neutral-600 transition-all rounded-xl overflow-hidden text-left p-2 sm:p-3">
+    <div class="w-full h-28 sm:h-32 md:h-36 overflow-hidden rounded-lg mb-3">
+      <img src="americano.jpeg" alt="Americano" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+    </div>
+    <span class="block font-bold uppercase text-xs sm:text-sm text-white">Americano</span>
+    <span class="text-zinc-500 text-xs block mb-2 line-clamp-2">Acabamento discreto e moderno.</span>
+    <span class="text-zinc-500 font-bold text-sm sm:text-base">R$ 5,00</span>
+  </button>
+
+  <!-- SOCIAL -->
+  <button type="button" data-nome="Social" data-preco="20"
+    onclick="selecionarServico(this)"
+    class="servico-btn group relative w-full min-w-0 self-start border border-zinc-800 bg-zinc-950/60 hover:border-neutral-600 transition-all rounded-xl overflow-hidden text-left p-2 sm:p-3">
+    <div class="w-full h-28 sm:h-32 md:h-36 overflow-hidden rounded-lg mb-3">
+      <img src="social.jpeg" alt="Social" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+    </div>
+    <span class="block font-bold uppercase text-xs sm:text-sm text-white">Social</span>
+    <span class="text-zinc-500 text-xs block mb-2 line-clamp-2">Corte elegante para qualquer ocasião.</span>
+    <span class="text-zinc-500 font-bold text-sm sm:text-base">R$ 20,00</span>
+  </button>
+
+  <!-- CORTE + BARBA -->
+  <button type="button" data-nome="Corte + Barba" data-preco="35"
+    onclick="selecionarServico(this)"
+    class="servico-btn group relative w-full min-w-0 self-start border border-zinc-800 bg-zinc-950/60 hover:border-neutral-600 transition-all rounded-xl overflow-hidden text-left p-2 sm:p-3">
+    <div class="w-full h-28 sm:h-32 md:h-36 overflow-hidden rounded-lg mb-3">
+      <img src="corte+barba.jpeg" alt="Corte + Barba" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+    </div>
+    <span class="block font-bold uppercase text-xs sm:text-sm text-white">Corte + Barba</span>
+    <span class="text-zinc-500 text-xs block mb-2 line-clamp-2">Pacote completo, com eficiéncia premium.</span>
+    <span class="text-zinc-500 font-bold text-sm sm:text-base">R$ 35,00</span>
+  </button>
+
+  <!-- CORTE MOICANO -->
+  <button type="button" data-nome="Corte moicano" data-preco="25"
+    onclick="selecionarServico(this)"
+    class="servico-btn group relative w-full min-w-0 self-start border border-zinc-800 bg-zinc-950/60 hover:border-neutral-600 transition-all rounded-xl overflow-hidden text-left p-2 sm:p-3">
+    <div class="w-full h-28 sm:h-32 md:h-36 overflow-hidden rounded-lg mb-3">
+      <img src="moicano.jpeg" alt="Corte moicano" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+    </div>
+    <span class="block font-bold uppercase text-xs sm:text-sm text-white">Corte moicano</span>
+    <span class="text-zinc-500 text-xs block mb-2 line-clamp-2">Corte moicano com acabamento preciso.</span>
+    <span class="text-zinc-500 font-bold text-sm sm:text-base">R$ 25,00</span>
+  </button>
+
+  <!-- LOW FADE -->
+  <button type="button" data-nome="Low fade" data-preco="25"
+    onclick="selecionarServico(this)"
+    class="servico-btn group relative w-full min-w-0 self-start border border-zinc-800 bg-zinc-950/60 hover:border-neutral-600 transition-all rounded-xl overflow-hidden text-left p-2 sm:p-3">
+    <div class="w-full h-28 sm:h-32 md:h-36 overflow-hidden rounded-lg mb-3">
+      <img src="lowfade.jpeg" alt="Low fade" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+    </div>
+    <span class="block font-bold uppercase text-xs sm:text-sm text-white">Low fade</span>
+    <span class="text-zinc-500 text-xs block mb-2 line-clamp-2">Degradê baixo com acabamento moderno.</span>
+    <span class="text-zinc-500 font-bold text-sm sm:text-base">R$ 25,00</span>
+  </button>
+
+<!-- LUZES OU PLATINADO -->
+<div class="w-full min-w-0 self-start border border-zinc-800 bg-zinc-950/60 rounded-xl overflow-hidden text-left p-2 sm:p-3">
+  <div class="w-full h-28 sm:h-32 md:h-36 overflow-hidden rounded-lg mb-3">
+    <img src="luzes.jpg" alt="Luzes ou Platinado" class="w-full h-full object-cover">
+  </div>
+
+  <span class="block font-bold uppercase text-xs sm:text-sm text-white">Luzes ou Platinado</span>
+  <span class="text-zinc-500 text-xs block mb-2 line-clamp-2">Transformação do visual com efeito platinado.</span>
+  <span class="text-zinc-500 font-bold text-sm sm:text-base">R$ 80,00</span>
+
+  <p class="text-zinc-500 text-[10px] sm:text-xs mt-3 mb-2">
+    Agendamento direto com o barbeiro pelo WhatsApp.
+  </p>
+
+  <a href="https://wa.me/?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20Luzes%20ou%20Platinado."
+    target="_blank" rel="noopener noreferrer"
+    class="inline-flex items-center gap-1.5 rounded-lg bg-green-600/15 border border-green-600/30 hover:bg-green-600 text-green-500 hover:text-white text-[10px] sm:text-xs font-bold px-2.5 py-2 transition">
+    <i class="fa-brands fa-whatsapp"></i>
+    Agendar pelo WhatsApp
+  </a>
+</div>
+
+<!-- SELAGEM -->
+<div class="w-full min-w-0 self-start border border-zinc-800 bg-zinc-950/60 rounded-xl overflow-hidden text-left p-2 sm:p-3">
+  <div class="w-full h-28 sm:h-32 md:h-36 overflow-hidden rounded-lg mb-3">
+    <img src="selagem.jpg" alt="Selagem" class="w-full h-full object-cover">
+  </div>
+
+  <span class="block font-bold uppercase text-xs sm:text-sm text-white">Selagem</span>
+  <span class="text-zinc-500 text-xs block mb-2 line-clamp-2">Tratamento para reduzir o volume e alinhar os fios.</span>
+  <span class="text-zinc-500 font-bold text-sm sm:text-base">R$ 80,00</span>
+
+  <p class="text-zinc-500 text-[10px] sm:text-xs mt-3 mb-2">
+    Agendamento direto com o barbeiro pelo WhatsApp.
+  </p>
+
+  <a href="https://wa.me/?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20Selagem."
+    target="_blank" rel="noopener noreferrer"
+    class="inline-flex items-center gap-1.5 rounded-lg bg-green-600/15 border border-green-600/30 hover:bg-green-600 text-green-500 hover:text-white text-[10px] sm:text-xs font-bold px-2.5 py-2 transition">
+    <i class="fa-brands fa-whatsapp"></i>
+    Agendar pelo WhatsApp
+  </a>
+</div>
+  <!-- BUZZ CUT -->
+  <button type="button" data-nome="Buzz cut" data-preco="25"
+    onclick="selecionarServico(this)"
+    class="servico-btn group relative w-full min-w-0 self-start border border-zinc-800 bg-zinc-950/60 hover:border-neutral-600 transition-all rounded-xl overflow-hidden text-left p-2 sm:p-3">
+    <div class="w-full h-28 sm:h-32 md:h-36 overflow-hidden rounded-lg mb-3">
+      <img src="buzz cut.jpg" alt="Buzz cut" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+    </div>
+    <span class="block font-bold uppercase text-xs sm:text-sm text-white">Buzz cut</span>
+    <span class="text-zinc-500 text-xs block mb-2 line-clamp-2">Corte bem curto.</span>
+    <span class="text-zinc-500 font-bold text-sm sm:text-base">R$ 25,00</span>
+  </button>
+
+  <!-- Corte Infantil -->
+<button
+    type="button"
+    data-nome="Infantil"
+    data-preco="25"
+    onclick="selecionarServico(this)"
+    class="servico-btn group relative border border-zinc-800 bg-zinc-950/60 hover:border-neutral-600 transition-all rounded-xl overflow-hidden text-left p-2 sm:p-3"
+>
+    <!-- Imagem do corte -->
+    <div class="w-full h-28 sm:h-32 md:h-36 overflow-hidden rounded-lg mb-3">
+        <img
+            src="infantil.jpg"
+            alt="Corte infantil masculino"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+        >
+    </div>
+
+    <!-- Nome do serviço -->
+    <span class="block font-bold uppercase text-xs sm:text-sm text-white">
+        Infantil
+    </span>
+
+    <!-- Descrição -->
+    <span class="text-zinc-500 text-xs block mb-2 line-clamp-2">
+        Corte infantil.
+    </span>
+
+    <!-- Preço -->
+    <span class="text-zinc-500 font-bold text-sm sm:text-base">
+        R$ 25,00
+    </span>
+</button>
+
+</div>
+              </div>
+
+              <!-- 3. DATA E HORÁRIO -->
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3 flex items-center gap-2">
+                  <i class="fa-regular fa-calendar-check text-neutral-500"></i>
+                  3. Selecione a Data e o Horário
+                </label>
+
+                <div class="space-y-6">
+                  <div>
+                    <span class="block text-xs text-zinc-400 mb-2 font-semibold">Escolha o dia:</span>
+                    <div id="containerDias" class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none"></div>
+                    <input type="hidden" id="inputData" required />
+                  </div>
+
+                  <div>
+                    <div class="flex items-center justify-between mb-2 gap-2">
+                      <span class="block text-xs text-zinc-400 font-semibold">Horários disponíveis:</span>
+                      <span id="dataSelecionadaTexto" class="text-xs text-zinc-500 font-bold">Carregando...</span>
+                    </div>
+
+                    <div id="containerHorarios" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 min-h-[60px]"></div>
+                    <input type="hidden" id="selectHorario" required />
+                  </div>
+
+                  <div class="flex items-center gap-3 bg-neutral-950/30 border border-neutral-600/30 rounded-xl p-3.5 text-xs text-neutral-200">
+                    <i class="fa-solid fa-clock text-neutral-500 text-base"></i>
+                    <p>
+                      <strong class="font-bold uppercase text-neutral-500">Atenção:</strong>
+                      Recomendamos chegar com pelo menos <strong>5 minutos de antecedência</strong>.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4. DADOS DO CLIENTE -->
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3 flex items-center gap-2">
+                  <i class="fa-solid fa-user text-neutral-500"></i>
+                  4. Seus dados
+                </label>
+
+                <div class="space-y-4">
+                  <div>
+                    <label for="clienteNome" class="block text-sm text-zinc-300 mb-2">Nome completo</label>
+                    <input type="text" id="clienteNome" name="clienteNome" autocomplete="name"
+                      maxlength="100" placeholder="Digite seu nome" required
+                      class="w-full bg-zinc-950 border border-zinc-800 focus:border-neutral-600 outline-none rounded-xl px-4 py-3 text-white placeholder-zinc-600 transition" />
+                  </div>
+
+                  <div>
+                    <label for="clienteTelefone" class="block text-sm text-zinc-300 mb-2">WhatsApp com DDD</label>
+                    <input type="tel" id="clienteTelefone" name="clienteTelefone" autocomplete="tel"
+                      inputmode="tel" maxlength="20" placeholder="(91) 99999-9999" required
+                      class="w-full bg-zinc-950 border border-zinc-800 focus:border-neutral-600 outline-none rounded-xl px-4 py-3 text-white placeholder-zinc-600 transition" />
+                  </div>
+
+                  <p class="text-xs text-zinc-500">
+                    Confira seu número para que o barbeiro possa entrar em contato, se necessário.
+                  </p>
+                </div>
+              </div>
+
+              <button id="btnConfirmar" type="button" onclick="confirmarAgendamento()"
+                class="w-full bg-gradient-to-r from-neutral-600 to-neutral-700 hover:from-neutral-500 hover:to-neutral-600 transition-all duration-300 text-white font-title font-black uppercase tracking-wider py-4 rounded-xl shadow-lg shadow-neutral-950/60 flex items-center justify-center gap-2 text-sm">
+                <span>Confirmar Agendamento</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </button>
+
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- MODAL DE REVISÃO -->
+  <div id="modalRevisao"
+    class="modal-fechado fixed inset-0 bg-black/85 backdrop-blur-md items-center justify-center z-50 px-4 py-6"
+    role="dialog" aria-modal="true" aria-labelledby="tituloRevisao">
+
+    <div class="w-full max-w-md max-h-full overflow-y-auto bg-zinc-950 border border-zinc-500/40 rounded-2xl shadow-2xl p-6">
+
+      <div class="w-14 h-14 bg-zinc-500/10 border border-zinc-500/30 text-zinc-500 rounded-full flex items-center justify-center mx-auto text-2xl mb-4">
+        <i class="fa-solid fa-clipboard-check"></i>
+      </div>
+
+      <h2 id="tituloRevisao" class="font-title text-xl font-black uppercase text-white tracking-wider text-center mb-2">
+        Confirmar agendamento?
+      </h2>
+
+      <p class="text-zinc-400 text-sm text-center mb-6">
+        Confira todos os dados antes de confirmar seu horário.
+      </p>
+
+      <div class="space-y-3 bg-zinc-900 border border-zinc-800 rounded-xl p-4 text-sm">
+        <div class="flex justify-between gap-4">
+          <span class="text-zinc-500">Barbeiro</span>
+          <strong id="revisaoBarbeiro" class="text-white text-right">—</strong>
+        </div>
+        <div class="flex justify-between gap-4">
+          <span class="text-zinc-500">Serviço</span>
+          <strong id="revisaoServico" class="text-white text-right">—</strong>
+        </div>
+        <div class="flex justify-between gap-4">
+          <span class="text-zinc-500">Data</span>
+          <strong id="revisaoData" class="text-white text-right">—</strong>
+        </div>
+        <div class="flex justify-between gap-4">
+          <span class="text-zinc-500">Horário</span>
+          <strong id="revisaoHorario" class="text-white text-right">—</strong>
+        </div>
+        <div class="flex justify-between gap-4">
+          <span class="text-zinc-500">Nome</span>
+          <strong id="revisaoNome" class="text-white text-right break-words">—</strong>
+        </div>
+        <div class="flex justify-between gap-4">
+          <span class="text-zinc-500">WhatsApp</span>
+          <strong id="revisaoTelefone" class="text-white text-right break-words">—</strong>
+        </div>
+        <div class="border-t border-zinc-700 pt-3 mt-3 flex justify-between gap-4">
+          <span class="text-zinc-300 font-bold">Valor total</span>
+          <strong id="revisaoPreco" class="text-zinc-500 text-lg">—</strong>
+        </div>
+      </div>
+
+      <p class="text-xs text-zinc-500 mt-4 text-center">
+        O horário será verificado novamente antes de salvar o agendamento.
+      </p>
+
+      <div class="grid grid-cols-2 gap-3 mt-6">
+        <button type="button" id="btnVoltarRevisao" onclick="fecharModalRevisao()"
+          class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-300 font-bold py-3 px-3 rounded-xl transition text-sm">
+          Voltar
+        </button>
+
+        <button type="button" id="btnConfirmarDefinitivo" onclick="confirmarAgendamentoDefinitivo()"
+          class="bg-gradient-to-r from-neutral-600 to-neutral-700 hover:from-neutral-500 hover:to-neutral-600 text-white font-bold py-3 px-3 rounded-xl transition text-sm">
+          Confirmar agendamento
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE SUCESSO -->
+  <div id="modalSucesso"
+    class="modal-fechado fixed inset-0 bg-black/85 backdrop-blur-md items-center justify-center z-[60] px-4 py-6"
+    role="dialog" aria-modal="true" aria-labelledby="tituloSucesso">
+
+    <div class="w-full max-w-sm max-h-full overflow-y-auto bg-zinc-950 border border-green-500/50 rounded-2xl shadow-2xl p-6 text-center">
+
+      <div class="w-16 h-16 bg-green-500/10 border border-green-500/30 text-green-500 rounded-full flex items-center justify-center mx-auto text-3xl mb-4">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+
+      <h2 id="tituloSucesso" class="font-title text-xl font-black uppercase text-white tracking-wider mb-3">
+        Agendamento confirmado!
+      </h2>
+
+      <p class="text-zinc-300 text-sm leading-relaxed mb-6">
+        Tudo certo com seu agendamento na WS Barbearia.
+        Estamos esperando por você!
+      </p>
+
+      <div class="space-y-4 text-left">
+        <div class="flex gap-3 bg-zinc-500/5 border border-zinc-500/20 rounded-xl p-4">
+          <i class="fa-solid fa-clock text-zinc-500 text-lg mt-0.5"></i>
+          <div>
+            <h3 class="text-zinc-500 text-sm font-bold mb-1">Chegue 5 minutos antes</h3>
+            <p class="text-zinc-400 text-xs leading-relaxed">
+              Chegue com cinco minutos de antecedência para aguardar o atendimento.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex gap-3 bg-neutral-500/5 border border-neutral-500/20 rounded-xl p-4">
+          <i class="fa-brands fa-whatsapp text-neutral-500 text-lg mt-0.5"></i>
+          <div>
+            <h3 class="text-neutral-400 text-sm font-bold mb-1">Precisa cancelar?</h3>
+            <p class="text-zinc-400 text-xs leading-relaxed">
+              Avise o barbeiro pelo WhatsApp com pelo menos 30 minutos de antecedência.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-zinc-500 text-xs mt-5">
+        Obrigado por escolher a WS Barbearia!
+      </p>
+    </div>
+  </div>
+
+  <!-- RODAPÉ -->
+  <footer class="bg-black border-t border-zinc-800/80 py-8">
+    <div class="max-w-6xl mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
+
+      <div class="text-center md:text-left">
+        <h2 class="font-title text-xl font-black uppercase tracking-wider text-white">
+          WS <span class="text-zinc-500">BARBEARIA</span>
+        </h2>
+        <p class="text-zinc-500 uppercase tracking-[3px] text-[10px] mt-1 font-semibold">
+          Arte • Estilo • Presença
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center gap-5 text-center md:text-right text-xs">
+        <a href="#" onclick="event.preventDefault(); alert('Contato ainda não configurado.')"
+          target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-center md:justify-end gap-2 text-zinc-400 hover:text-neutral-500 transition">
+          <i class="fa-solid fa-location-dot text-neutral-500"></i>
+          <span>Localização a confirmar</span>
+        </a>
+
+        <a href="#" onclick="event.preventDefault(); alert('Contato ainda não configurado.')"
+          target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-center md:justify-end gap-2 text-zinc-400 hover:text-zinc-500 transition">
+          <i class="fa-brands fa-instagram text-zinc-500"></i>
+          <span>Instagram a confirmar</span>
+        </a>
+
+        <a href="cadastroLogin.html"
+          aria-label="Acesso administrativo"
+          title="Acesso administrativo"
+          class="admin-discreto w-7 h-7 flex items-center justify-center rounded-lg text-[11px]">
+          <i class="fa-solid fa-user-shield"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="border-t border-zinc-800/80 mt-6 pt-4 text-center text-zinc-600 text-xs">
+      © 2026 WS Barbearia — Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <!-- SUPABASE: MANTER ESTA ORDEM -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="agendamento.js"></script>
+
+  <!-- CONTROLE DOS MODAIS -->
+  <script>
+    function fecharModal(idModal) {
+      const modal = document.getElementById(idModal);
+      if (!modal) return;
+
+      modal.classList.add('modal-fechado');
+      modal.classList.remove('flex');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    function abrirModal(idModal) {
+      const modal = document.getElementById(idModal);
+      if (!modal) return;
+
+      modal.classList.remove('modal-fechado');
+      modal.classList.add('flex');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function fecharModalRevisao() {
+      fecharModal('modalRevisao');
+    }
+
+    function fecharTodosOsModais() {
+      fecharModal('modalRevisao');
+      fecharModal('modalSucesso');
+    }
+
+    ['modalRevisao', 'modalSucesso'].forEach(function (idModal) {
+      const modal = document.getElementById(idModal);
+      if (!modal) return;
+
+      modal.addEventListener('click', function (evento) {
+        if (evento.target === modal) {
+          fecharModal(idModal);
+        }
+      });
+    });
+
+    document.addEventListener('keydown', function (evento) {
+      if (evento.key === 'Escape') {
+        fecharTodosOsModais();
+      }
+    });
+
+    window.addEventListener('pageshow', function () {
+      fecharTodosOsModais();
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+      fecharTodosOsModais();
+    });
+  </script>
+
+  <!-- PWA Install Helper -->
+  <script src="pwa-install.js"></script>
+</body>
+</html>

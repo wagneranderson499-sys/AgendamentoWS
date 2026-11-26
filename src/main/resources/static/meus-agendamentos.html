@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="barbearia (1).png">
+  <title>Meus Agendamentos - WS Barbearia</title>
+
+  <!-- PWA & Mobile Configuration -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#dc2626">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="WS">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            title: ['"Cinzel"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      -webkit-tap-highlight-color: transparent;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #0a0a0c; }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 4px;
+    }
+
+    .text-gradient-red {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 50%, #991b1b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+
+<body class="bg-zinc-950 text-zinc-100 font-sans min-h-screen flex flex-col">
+
+  <!-- Cabeçalho -->
+  <header class="sticky top-0 z-50 bg-black/90 backdrop-blur-md border-b border-zinc-800/80 px-4 md:px-8 py-3.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+
+      <a href="agendamento.html" class="flex items-center gap-3 group">
+        <img
+          src="barbearia (1).png"
+          alt="WS Barbearia"
+          class="w-10 h-10 rounded-full object-cover border-2 border-zinc-500 shadow-lg shadow-red-950/50 group-hover:scale-105 transition"
+        >
+
+        <div class="flex flex-col">
+          <span class="font-title font-black text-lg md:text-xl tracking-wider text-white uppercase leading-none">
+            WS
+          </span>
+          <span class="font-title text-[10px] md:text-xs tracking-[0.2em] text-zinc-500 font-bold uppercase">
+            BARBEARIA
+          </span>
+        </div>
+      </a>
+
+    
+<div class="flex items-center gap-2">
+
+  <!-- Voltar para a tela de agendamentos -->
+  <a
+    href="agendamento.html"
+    class="inline-flex items-center justify-center gap-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-300 hover:text-white text-xs font-semibold px-3 py-2.5 rounded-xl transition"
+  >
+    <i class="fa-solid fa-arrow-left"></i>
+    <span>Voltar</span>
+  </a>
+
+  <!-- Novo agendamento -->
+  <a
+    href="agendamento.html#formAgendamento"
+    class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white text-xs font-bold px-3 py-2.5 rounded-xl transition shadow-md"
+  >
+    <i class="fa-solid fa-plus"></i>
+    <span>Novo agendamento</span>
+  </a>
+
+</div>
+
+
+    </div>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-7 md:py-10">
+
+    <!-- Título -->
+    <section class="mb-7">
+      <p class="text-zinc-500 text-xs font-bold uppercase tracking-[0.25em] mb-2">
+        WS Barbearia
+      </p>
+
+      <h1 class="font-title text-2xl md:text-3xl font-black uppercase tracking-wide">
+        Meus <span class="text-gradient-red">agendamentos</span>
+      </h1>
+
+      <p class="text-zinc-400 text-sm mt-2">
+        Consulte os detalhes dos seus horários e serviços agendados.
+      </p>
+    </section>
+
+    <!-- Avisos -->
+    <section class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 md:p-5 mb-7">
+      <h2 class="text-amber-400 font-bold flex items-center gap-2 mb-3">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        Avisos importantes
+      </h2>
+
+      <div class="space-y-3 text-sm text-zinc-300">
+        <p class="flex items-start gap-2">
+          <i class="fa-solid fa-clock text-zinc-500 mt-1"></i>
+          <span>Chegue com 5 minutos de antecedência ao horário marcado.</span>
+        </p>
+
+        <p class="flex items-start gap-2">
+          <i class="fa-solid fa-calendar-xmark text-zinc-500 mt-1"></i>
+          <span>
+            Caso não possa comparecer, entre em contato com a barbearia
+            com antecedência para solicitar o cancelamento.
+          </span>
+        </p>
+
+       
+<div class="flex items-start gap-2">
+  <i class="fa-solid fa-calendar-xmark text-zinc-500 mt-1"></i>
+  <div>
+    <p class="text-zinc-300">
+      Caso precise cancelar ou alterar seu horário, entre em contato com a barbearia pelo WhatsApp.
+    </p>
+
+    <a
+      href="https://wa.me/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-2 mt-3 bg-green-600 hover:bg-green-500 text-white text-xs font-bold px-4 py-3 rounded-xl transition"
+    >
+      <i class="fa-brands fa-whatsapp text-base"></i>
+      Falar com o barbeiro
+    </a>
+  </div>
+</div>
+
+      </div>
+    </section>
+
+    <!-- Lista de agendamentos -->
+    <section>
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <h2 class="font-title text-base md:text-lg font-bold uppercase tracking-wide">
+          <i class="fa-solid fa-calendar-check text-red-500 mr-2"></i>
+          Seus horários
+        </h2>
+      </div>
+
+      <!-- O JavaScript preencherá esta área -->
+      <div id="listaAgendamentos" class="space-y-4">
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 text-center">
+          <i class="fa-solid fa-spinner fa-spin text-2xl text-zinc-500 mb-3"></i>
+          <p class="text-zinc-400 text-sm">Carregando seus agendamentos...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Botão para novo agendamento -->
+    <section class="mt-8">
+      <a
+        href="agendamento.html"
+        class="w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white font-bold text-sm py-4 px-5 rounded-xl transition shadow-lg shadow-red-950/30"
+      >
+        <i class="fa-solid fa-plus"></i>
+        Fazer novo agendamento
+      </a>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="bg-black border-t border-zinc-800/80 py-6 px-4 text-center text-zinc-500 text-xs mt-8">
+    <p>© 2026 WS Barbearia — Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- Integração com o Supabase e carregamento dos agendamentos -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="meus-agendamento.js"></script>
+
+  <script src="pwa-install.js"></script>
+</body>
+</html>

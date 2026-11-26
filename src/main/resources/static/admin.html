@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <link rel="icon" type="image/png" href="barbearia (1).png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <title>Painel Admin - WS Barbearia</title>
+
+  <!-- PWA & Mobile Configuration -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#dc2626">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Admin WS">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <style>
+    /* Oculta scrollbar na navegação mobile sem tirar a funcionalidade */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body class="bg-zinc-950 text-white min-h-screen flex flex-col font-sans antialiased selection:bg-red-600 selection:text-white">
+
+  <!-- Header Admin -->
+  <header class="bg-black border-b border-zinc-800 px-4 md:px-8 py-3.5 flex justify-between items-center shadow-lg sticky top-0 z-50">
+    <div class="flex items-center gap-3">
+      <img src="barbearia (1).png" alt="Logo" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-zinc-500 shadow-md object-cover">
+      <div>
+        <h1 class="font-black uppercase text-base sm:text-xl tracking-wider leading-tight">
+          <span class="text-white">WS</span>
+          <span class="text-red-600">Admin</span>
+        </h1>
+        <p class="text-[9px] sm:text-[10px] text-zinc-400 uppercase tracking-widest font-semibold">Painel de Controle</p>
+      </div>
+    </div>
+    <button onclick="fazerLogoutAdmin()"
+      class="bg-zinc-900 hover:bg-red-600 hover:text-white border border-zinc-800 transition active:scale-95 text-zinc-300 font-black uppercase text-[11px] sm:text-xs px-3.5 py-2 rounded-xl shadow flex items-center gap-1.5">
+      <i class="fa-solid fa-right-from-bracket text-xs"></i>
+      <span>Sair</span>
+    </button>
+  </header>
+
+  <!-- Container Principal -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-3.5 sm:p-6 md:p-8 space-y-6">
+
+    <!-- Indicadores Rápidos (Cards Resumo) -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4">
+      <div class="bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-3.5 sm:p-4 shadow-xl backdrop-blur">
+        <span class="text-[10px] text-zinc-400 uppercase tracking-widest font-bold block mb-1">Cortes Hoje</span>
+        <span class="text-xl sm:text-2xl font-black text-white" id="qtdAgendamentosHoje">0</span>
+      </div>
+      <div class="bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-3.5 sm:p-4 shadow-xl backdrop-blur">
+        <span class="text-[10px] text-zinc-400 uppercase tracking-widest font-bold block mb-1">Faturamento Hoje</span>
+        <span class="text-xl sm:text-2xl font-black text-green-400" id="faturamentoHoje">R$ 0,00</span>
+      </div>
+      <div class="bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-3.5 sm:p-4 shadow-xl backdrop-blur">
+        <span class="text-[10px] text-zinc-400 uppercase tracking-widest font-bold block mb-1">Horários Livres</span>
+        <span class="text-xl sm:text-2xl font-black text-zinc-500" id="horariosLivres">0</span>
+      </div>
+      <div class="bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-3.5 sm:p-4 shadow-xl backdrop-blur">
+        <span class="text-[10px] text-zinc-400 uppercase tracking-widest font-bold block mb-1">Bloqueados</span>
+        <span class="text-xl sm:text-2xl font-black text-red-500" id="horariosBloqueados">0</span>
+      </div>
+    </div>
+
+    <!-- Navegação de Abas (Com Touch Scroll Suave para Mobile) -->
+    <div class="flex gap-2 border-b border-zinc-800 pb-3 overflow-x-auto no-scrollbar -mx-3.5 px-3.5 sm:mx-0 sm:px-0">
+      <button onclick="trocarAba('abaHorarios', this)"
+        class="aba-btn whitespace-nowrap bg-red-600 text-white font-black uppercase text-xs px-4 py-2.5 rounded-xl shadow-lg transition tracking-wider flex items-center gap-2">
+        <i class="fa-regular fa-clock"></i>
+        <span>Horários</span>
+      </button>
+      <button onclick="trocarAba('abaAgendamentos', this)"
+        class="aba-btn whitespace-nowrap bg-zinc-900 hover:bg-zinc-800 text-zinc-400 font-black uppercase text-xs px-4 py-2.5 rounded-xl transition tracking-wider flex items-center gap-2">
+        <i class="fa-regular fa-calendar-check"></i>
+        <span>Clientes Agendados</span>
+      </button>
+      <button onclick="trocarAba('abaServicos', this)"
+        class="aba-btn whitespace-nowrap bg-zinc-900 hover:bg-zinc-800 text-zinc-400 font-black uppercase text-xs px-4 py-2.5 rounded-xl transition tracking-wider flex items-center gap-2">
+        <i class="fa-solid fa-scissors"></i>
+        <span>Serviços & Preços</span>
+      </button>
+      <button onclick="trocarAba('abaBarbeiros',this)" class="aba-btn bg-zinc-900 text-zinc-400 font-black uppercase text-xs px-4 py-2.5 rounded-xl">Barbeiros</button>
+    </div>
+    <label>Profissional: <select id="adminBarbeiro" class="bg-zinc-900 text-white p-2 rounded" onchange="carregarGradeHorariosAdmin(); carregarTabelaAgendamentosAdmin(); atualizarIndicadoresTopo()"></select></label>
+ <!-- ABA 1: GERENCIAR HORÁRIOS -->
+    <section id="abaHorarios" class="space-y-4 sm:space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-zinc-900/60 p-4 sm:p-5 rounded-2xl border border-zinc-800/80 shadow-xl">
+        <div>
+          <h2 class="text-lg sm:text-2xl font-black uppercase leading-tight tracking-wider">
+            <span class="text-white">Controle de</span>
+            <span class="text-red-600">Horários</span>
+          </h2>
+          <p class="text-xs text-zinc-400 mt-0.5">Clique em um horário livre para bloquear ou liberar na agenda.</p>
+        </div>
+        <div class="flex items-center gap-2.5 self-start sm:self-auto w-full sm:w-auto bg-zinc-950 p-2 rounded-xl border border-zinc-800">
+          <label class="text-[11px] text-zinc-400 uppercase tracking-widest font-bold pl-1">Data:</label>
+          <input type="date" id="adminDataFiltro" onchange="carregarGradeHorariosAdmin()"
+            class="bg-zinc-900 border border-zinc-800 text-white rounded-lg px-2.5 py-1.5 text-xs font-bold focus:outline-none focus:border-red-600 w-full sm:w-auto">
+        </div>
+      </div>
+
+      <div class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-4 sm:p-6 shadow-2xl">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-5 border-b border-zinc-800/60 pb-3">
+          <h3 class="text-xs font-black uppercase tracking-widest text-zinc-300">Grade do Dia Selecionado</h3>
+          <div class="flex items-center gap-3 text-[11px] font-bold">
+            <span class="flex items-center gap-1.5 text-emerald-400"><span class="w-2.5 h-2.5 bg-emerald-500 rounded-full inline-block"></span> Livre</span>
+            <span class="flex items-center gap-1.5 text-amber-400"><span class="w-2.5 h-2.5 bg-amber-500 rounded-full inline-block"></span> Ocupado</span>
+            <span class="flex items-center gap-1.5 text-red-400"><span class="w-2.5 h-2.5 bg-red-500 rounded-full inline-block"></span> Bloqueado</span>
+          </div>
+        </div>
+
+        <!-- CONTAINER ONDE O JAVASCRIPT DESENHA OS HORÁRIOS (FALTAVA ESTA LINHA) -->
+        <div id="gridHorariosAdmin" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-3 my-4"></div>
+      </div>
+    </section>
+
+    <!-- ABA 2: AGENDAMENTOS DOS CLIENTES -->
+    <section id="abaAgendamentos" class="space-y-6 hidden">
+      <div class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-4 sm:p-6 shadow-2xl">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-lg sm:text-2xl font-black uppercase leading-tight tracking-wider">
+            <span class="text-white">Clientes</span>
+            <span class="text-red-600">Agendados</span>
+          </h2>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-zinc-800/80">
+          <table class="w-full text-left border-collapse min-w-[600px]">
+            <thead>
+              <tr class="bg-zinc-900 border-b border-zinc-800 text-[11px] text-zinc-400 uppercase tracking-wider font-extrabold">
+                <th class="py-3 px-3">Horário / Data</th>
+                <th class="py-3 px-3">Cliente / Email</th>
+                <th class="py-3 px-3">WhatsApp / Tel</th>
+                <th class="py-3 px-3">Serviço</th>
+                <th class="py-3 px-3">Valor</th>
+                <th class="py-3 px-3">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaAgendamentosAdmin" class="text-xs divide-y divide-zinc-800/60 bg-zinc-950/40">
+              <!-- Renderizado via admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: SERVIÇOS & PREÇOS -->
+    <section id="abaServicos" class="space-y-6 hidden">
+      <div class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-4 sm:p-6 shadow-2xl space-y-4">
+        <div>
+          <h2 class="text-lg sm:text-2xl font-black uppercase leading-tight tracking-wider mb-1">
+            <span class="text-white">Tabela de</span>
+            <span class="text-red-600">Serviços</span>
+          </h2>
+          <p class="text-xs text-zinc-400">Edite os valores cobrados na barbearia para atualizar na tela do cliente.</p>
+        </div>
+
+        <div id="listaServicosAdmin" class="space-y-3">
+          <!-- Renderizado via admin.js -->
+        </div>
+      </div>
+    </section>
+
+<section id="abaBarbeiros" class="hidden bg-zinc-900 p-5 rounded-2xl space-y-4"><h2 class="text-xl font-black">Gerenciar barbeiros</h2><form id="novoBarbeiro" class="flex flex-wrap gap-2"><input name="nome" required placeholder="Nome" class="bg-zinc-800 p-2 rounded"><input name="email" type="email" placeholder="E-mail da conta (opcional)" class="bg-zinc-800 p-2 rounded"><button class="bg-red-600 p-2 rounded">Adicionar</button></form><div id="gestaoBarbeiros" class="space-y-3"></div></section>
+  </main>
+
+  <footer class="border-t border-zinc-800 py-4 text-center text-zinc-500 text-[11px] bg-black">
+    © 2026 WS Barbearia — Painel Administrativo.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="admin.js"></script>
+  <script src="pwa-install.js"></script>
+</body>
+
+</html>
